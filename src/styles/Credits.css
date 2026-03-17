@@ -4,6 +4,13 @@
   padding-top: 100px;
 }
 
+@media only screen and (max-width: 600px) {
+  #credits {
+    padding-top: 40px;
+  }
+}
+
+
 .ending-credits {
   font-family: "NTR", sans-serif;
   color: var(--slate);
