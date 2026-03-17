@@ -40,12 +40,7 @@ class Intro extends React.Component {
             <div className="intro-desc">
               I'm a product-focused software engineer who builds reliable, scalable applications from idea to production.
               I've worked on , building scalable full-stack platforms with MongoDB, Express.js, React, and Node.js, and deploying cloud-based products used by thousands of users in real-world environments.
-.
             </div>
-            <a href="mailto:annsabbasi54@gmail.com?subject=Hello from your portfolio!" className="intro-contact">
-              <EmailRoundedIcon></EmailRoundedIcon>
-              {" Say hi!"}
-            </a>
           </FadeInSection>
         </div>
       </div>
