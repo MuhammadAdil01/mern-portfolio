@@ -82,9 +82,9 @@ const JobList = () => {
   const [value, setValue] = React.useState(0);
 
   const experienceItems = {
-    "Algotix AI": {
+    "Rehman Solutions": {
       jobTitle: "Software Engineer @",
-      duration: "FEB 2024 - PRESENT",
+      duration: "FEB 2026 - PRESENT",
       desc: [
         "Architected and deployed scalable AWS infrastructure using EC2, S3, RDS, and CloudWatch monitoring, ensuring 99.9% uptime for production applications handling 10,000+ daily active users.",
         "Optimized backend services and database queries, achieving 15% performance improvement and reducing average API response time from 800ms to 680ms.",
@@ -94,13 +94,13 @@ const JobList = () => {
     },
     "Rehman Solutions": {
       jobTitle: "Full Stack Developer @",
-      duration: "SEPT 2022 - FEB 2024",
+      duration: "SEPT 2024 - FEB 2026",
       desc: [
-        "Led a cross-functional team of 5 developers, implementing agile practices that increased sprint velocity by 40% and improved on-time delivery from 65% to 92%.",
-        "Built production-grade mobile applications with real-time synchronization using Socket.IO and local-first architecture, enabling offline functionality and reducing data sync conflicts by 85%.",
-        "Optimized Google Cloud Run functions and API architecture, improving response times by 25% while reducing monthly cloud costs by 20% through efficient resource utilization and caching strategies.",
-        "Assigned primary responsibility for code reviews across full-stack applications, identifying critical issues and ensuring code quality standards before production deployments.",
-        "Resolved complex bugs and performance bottlenecks in both frontend (React.js, React Native) and backend (Node.js, Nest.js) codebases, optimizing algorithms and refactoring legacy code to improve application stability.",
+        "Developed and maintained scalable MERN stack applications using MongoDB, Express.js, React.js, and Node.js, delivering high-performance web platforms used in real-world environments",
+        "Implemented real-time features and dynamic user interfaces in React while building secure RESTful APIs with Node.js and Express for seamless frontend–backend communication.",
+        "Optimized application performance by improving API response times, refining database queries in MongoDB, and implementing efficient state management in React",
+        "Conducted code reviews and collaborated with development teams to maintain clean, maintainable full-stack codebases and ensure production-ready deployments",
+       
       ],
     },
   };

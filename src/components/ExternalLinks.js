@@ -20,12 +20,12 @@ class ExternalLinks extends React.Component {
     return (
       <span className="external-links">
         <a className="github-icon" href={this.props.githubLink}>
-          <GitHubIcon
+          {/* <GitHubIcon
             style={{
               fontSize: 20,
               color: "var(--lightest-slate)"
             }}
-          ></GitHubIcon>
+          ></GitHubIcon> */}
         </a>
         {this.props.openLink && (
           <a className="open-icon" href={this.props.openLink}>

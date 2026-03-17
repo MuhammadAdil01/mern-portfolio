@@ -19,12 +19,8 @@ class About extends React.Component {
   render() {
     const one = (
       <p>
-        I am currently a <b>Software Engineer</b> at{" "}
-        <a href="https://www.algotix.ai/" target="_blank" rel="noreferrer">
-          Algotix AI
-        </a>
-        , where I work on building and scaling production-grade web and mobile
-        applications with a strong focus on cloud infrastructure, and AI-driven platforms.
+        I am currently a <b>Software Engineer</b> at{" "} Rehman Solutions, where I work on building and scaling production-grade web and mobile
+        applications with a strong focus on MERN stack development.
         Previously, I worked as a <b>Full-Stack Developer</b> at{" "}
         <a href="https://www.rahmansolutions.com/" target="_blank" rel="noreferrer">
           Rehman Solutions
@@ -41,12 +37,12 @@ class About extends React.Component {
 
 
     const tech_stack = [
-      "Python",
-      "Typescript",
       "React.js",
+      "Typescript",
+      "express.js",
       "Node Js",
       "Javascript ES6+",
-      "Cloud",
+      "Supabase",
     ];
 
     return (
@@ -71,7 +67,7 @@ class About extends React.Component {
               {[two]}
             </div>
             <div className="about-image">
-              <img alt="annsabbasi" src={"/1.png"} />
+              <img alt="muhammad adil" src={"/adil.jpg"} />
             </div>
           </div>
         </FadeInSection>

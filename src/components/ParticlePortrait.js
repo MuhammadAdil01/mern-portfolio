@@ -6,21 +6,19 @@ const ParticlePortrait = () => {
   const particlesRef = useRef([]);
   const imageLoadedRef = useRef(false);
   const startTimeRef = useRef(null);
-  const [size, setSize] = useState(500);
+  const [size, setSize] = useState(400);
 
   useEffect(() => {
     const updateSize = () => {
       const width = window.innerWidth;
-
       if (width <= 480) {
         setSize(Math.min(280, width - 40));
       } else if (width <= 768) {
         setSize(Math.min(350, width - 60));
       } else {
-        setSize(500);
+        setSize(400);
       }
     };
-
     updateSize();
     window.addEventListener("resize", updateSize);
     return () => window.removeEventListener("resize", updateSize);
@@ -30,15 +28,14 @@ const ParticlePortrait = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext("2d");
+    // ✅ alpha: true — transparent background ke liye
+    const ctx = canvas.getContext("2d", { alpha: true });
     const canvasWidth = size;
     const canvasHeight = size;
     canvas.width = canvasWidth;
     canvas.height = canvasHeight;
-
     let animationId;
 
-    // Refined professional color palette
     const getThemeColor = (brightness) => {
       if (brightness < 0.2) {
         const t = brightness / 0.2;
@@ -80,7 +77,7 @@ const ParticlePortrait = () => {
 
     const img = new Image();
     img.crossOrigin = "Anonymous";
-    img.src = "/anns.png";
+    img.src = "/adil.jpg";
 
     img.onload = () => {
       const offscreen = document.createElement("canvas");
@@ -107,7 +104,6 @@ const ParticlePortrait = () => {
       const pixels = imageData.data;
 
       const particles = [];
-      // Keep original density for image quality
       const particleGap = size <= 280 ? 2 : size <= 350 ? 2.5 : 3;
 
       for (let y = 0; y < canvasHeight; y += particleGap) {
@@ -122,11 +118,9 @@ const ParticlePortrait = () => {
             const brightness = (r + g + b) / (3 * 255);
             const themeColor = getThemeColor(brightness);
 
-            const particleSize = size <= 280
-              ? 0.6 + brightness * 0.8
-              : 0.8 + brightness * 1.0;
+            const particleSize =
+              size <= 280 ? 0.6 + brightness * 0.8 : 0.8 + brightness * 1.0;
 
-            // Smaller scatter for faster assembly
             const scatterRadius = 200;
             const angle = Math.random() * Math.PI * 2;
             const distance = Math.random() * scatterRadius;
@@ -138,18 +132,14 @@ const ParticlePortrait = () => {
               y: y + scatterY,
               targetX: x,
               targetY: y,
-              originX: x,
-              originY: y,
               vx: 0,
               vy: 0,
               size: particleSize,
               r: themeColor.r,
               g: themeColor.g,
               b: themeColor.b,
-              a: a,
               baseAlpha: (a / 255) * (0.9 + brightness * 0.1),
               currentAlpha: 0,
-              // Faster start
               delay: Math.random() * 0.2,
               brightness: brightness,
             });
@@ -168,15 +158,14 @@ const ParticlePortrait = () => {
       ctx.font = "14px Arial";
       ctx.textAlign = "center";
       ctx.fillText("Image not found", canvasWidth / 2, canvasHeight / 2 - 10);
-      ctx.fillText("Place 'profile.jpeg' in public folder", canvasWidth / 2, canvasHeight / 2 + 15);
+      ctx.fillText("Place 'adil.jpg' in public folder", canvasWidth / 2, canvasHeight / 2 + 15);
     };
 
     const draw = () => {
       animationId = requestAnimationFrame(draw);
 
-      // Deep navy background
-      ctx.fillStyle = "#0a192f";
-      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+      // ✅ fillRect HATAYA — clearRect se transparent background
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
       if (!imageLoadedRef.current) return;
 
@@ -186,27 +175,23 @@ const ParticlePortrait = () => {
 
       particles.forEach((p) => {
         const particleTime = elapsed - p.delay;
-
         if (particleTime < 0) return;
 
-        // Faster fade in
         const fadeProgress = Math.min(particleTime / 1.0, 1);
         const easedFade = 1 - Math.pow(1 - fadeProgress, 2);
         p.currentAlpha = p.baseAlpha * easedFade;
 
-        // Faster settle
         const moveProgress = Math.min(particleTime / 1.5, 1);
         const easedMove = 1 - Math.pow(1 - moveProgress, 3);
 
-        // BIGGER + SMOOTHER + FASTER hover effect
         if (mouse.active) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 100; // Bigger radius (was 60)
+          const maxDist = 100;
 
           if (dist < maxDist && dist > 0) {
-            const force = (1 - dist / maxDist) * 4; // Stronger push (was 2.5)
+            const force = (1 - dist / maxDist) * 4;
             p.vx += (dx / dist) * force;
             p.vy += (dy / dist) * force;
           }
@@ -215,25 +200,21 @@ const ParticlePortrait = () => {
         const dx = p.targetX - p.x;
         const dy = p.targetY - p.y;
 
-        // Stronger pull for snappier return
         const pullStrength = 0.025 + easedMove * 0.15;
         p.vx += dx * pullStrength;
         p.vy += dy * pullStrength;
 
-        // Smoother damping
         p.vx *= 0.85;
         p.vy *= 0.85;
 
         p.x += p.vx;
         p.y += p.vy;
 
-        // Draw main particle
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${p.currentAlpha})`;
         ctx.fill();
 
-        // Subtle glow on bright particles
         if (p.brightness > 0.65) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size * 2, 0, Math.PI * 2);
@@ -242,15 +223,7 @@ const ParticlePortrait = () => {
         }
       });
 
-      // Refined vignette
-      const gradient = ctx.createRadialGradient(
-        canvasWidth / 2, canvasHeight / 2, canvasWidth * 0.3,
-        canvasWidth / 2, canvasHeight / 2, canvasWidth * 0.65
-      );
-      gradient.addColorStop(0, "rgba(10, 25, 47, 0)");
-      gradient.addColorStop(1, "rgba(10, 25, 47, 0.35)");
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+      // ✅ VIGNETTE HATAYA — yeh dark bg add karta tha
     };
 
     const handleMouseMove = (e) => {
@@ -304,6 +277,7 @@ const ParticlePortrait = () => {
           width: `${size}px`,
           height: `${size}px`,
           cursor: "crosshair",
+          background: "transparent", // ✅ transparent background
         }}
       />
     </div>

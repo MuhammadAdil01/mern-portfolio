@@ -32,15 +32,15 @@ class Intro extends React.Component {
           <Typist avgTypingDelay={120}>
             <span className="intro-title">
               {"hi, "}
-              <span className="intro-name">{"annsabbasi"}</span>
+              <span className="intro-name">{"muhammad adil"}</span>
               {" here."}
             </span>
           </Typist>
           <FadeInSection>
             <div className="intro-desc">
               I'm a product-focused software engineer who builds reliable, scalable applications from idea to production.
-              I've worked on real-time platforms, AI automation systems, and cloud-deployed products
-              used by thousands of users in live environments.
+              I've worked on , building scalable full-stack platforms with MongoDB, Express.js, React, and Node.js, and deploying cloud-based products used by thousands of users in real-world environments.
+.
             </div>
             <a href="mailto:annsabbasi54@gmail.com?subject=Hello from your portfolio!" className="intro-contact">
               <EmailRoundedIcon></EmailRoundedIcon>
