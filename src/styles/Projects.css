@@ -142,6 +142,20 @@
   }
 
   .carousel {
-    display: none;
+    display: block;
+  }
+
+  .carousel-caption {
+    left: 10% !important;
+    right: 10% !important;
+    max-width: 80%;
+  }
+
+  .carousel-caption h3 {
+    font-size: 24px;
+  }
+
+  .carousel-caption p {
+    font-size: 14px;
   }
 }

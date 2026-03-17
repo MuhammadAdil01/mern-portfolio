@@ -85,8 +85,16 @@
     font-size: 17px;
   }
 
+  .about-image {
+    padding-left: 0;
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+  }
+
   .about-image img {
-    display: none;
+    display: block;
+    margin-left: 0;
   }
 
   .about-content {
